@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أسواق عزيز</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--pri:#0f766e;--prit:#fff;--bd:#e3e6ea;--red:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1b2026;--tx:#eceff3;--mut:#9aa3ae;--pri:#2dd4bf;--prit:#06231f;--bd:#2c333b;--red:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1b2026;--tx:#eceff3;--mut:#9aa3ae;--pri:#2dd4bf;--prit:#06231f;--bd:#2c333b;--red:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);padding:10px 12px;z-index:5}
+h1{font-size:17px;margin:0 0 8px}
+nav{display:flex;gap:6px}
+nav button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;font:inherit;font-size:14px}
+nav button.on{background:var(--pri);color:var(--prit);border-color:var(--pri);font-weight:700}
+main{padding:12px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin-bottom:8px}
+button.b{padding:12px 14px;border:0;border-radius:10px;background:var(--pri);color:var(--prit);font:inherit;font-weight:700;width:100%}
+button.g{padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+button.d{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p{text-align:start;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+.p b{display:block}.p span{color:var(--mut);font-size:13px}
+.p.out{opacity:.4}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:34px;height:34px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:18px}
+.tot{font-size:22px;font-weight:800;display:flex;justify-content:space-between;margin:8px 0}
+.mut{color:var(--mut);font-size:13px}
+.hide{display:none}
+#st{font-size:12px;color:var(--mut)}
+.sr{display:flex;gap:8px;margin-bottom:8px}.sr input{margin:0;flex:1}.sr button{width:auto;white-space:nowrap}
+#sc{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;color:#fff}
+#sc .vw{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#vid{width:100%;height:100%;object-fit:cover}
+#h5{width:100%}
+.fr{position:absolute;width:70%;height:30%;border:3px solid #2dd4bf;border-radius:12px;pointer-events:none}
+#sb{padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#111;text-align:center}
+#sm{font-size:18px;font-weight:700;min-height:48px;margin-bottom:10px;white-space:pre-line}
+.mt button{flex:1;padding:12px}.mt button.on{background:var(--pri);color:var(--prit);border-color:var(--pri);font-weight:700}
+#sb button{padding:12px;border-radius:10px;border:0;font:inherit;font-weight:700;margin:0 4px;min-width:110px}
+
+#lg{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+#lg form{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;width:100%;max-width:360px}
+#lg h2{margin:0 0 12px;font-size:18px}#lg .e{color:var(--red);font-size:13px;min-height:18px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛒 أسواق عزيز <span id="st">جاري الاتصال…</span></h1>
+<nav>
+<button data-t="sell" class="on">البيع</button>
+<button data-t="items">المنتجات</button>
+<button data-t="sales">المبيعات</button>
+</nav>
+</header>
+<main>
+<section id="sell">
+<div class="sr"><input id="q" placeholder="ابحث أو اكتب/امسح الباركود…" autocomplete="off"><button class="b" id="scan">📷 مسح</button></div>
+<div class="mut" id="qm" style="margin-bottom:8px"></div>
+<div class="sr mt"><button class="g on" id="m1">🛍️ مفرد</button><button class="g" id="m2">📦 جملة</button></div>
+<div class="grid" id="pl"></div>
+<div class="card" style="margin-top:12px">
+<div id="cart"></div>
+<div class="tot"><span>المجموع</span><span id="tt">0</span></div>
+<button class="b" id="pay">إتمام البيع</button>
+</div>
+</section>
+<section id="items" class="hide">
+<div class="card">
+<input id="n" placeholder="اسم المنتج">
+<input id="cs" type="number" inputmode="decimal" placeholder="سعر الشراء (التكلفة)">
+<input id="pr" type="number" inputmode="decimal" placeholder="سعر البيع (مفرد)">
+<input id="wp" type="number" inputmode="decimal" placeholder="سعر البيع (جملة) - اختياري">
+<input id="sk" type="number" inputmode="numeric" placeholder="الكمية في المخزن">
+<div class="sr"><input id="bc" dir="ltr" placeholder="الباركود (اختياري)" autocomplete="off"><button class="b" id="scan2">📷 مسح</button></div>
+<button class="b" id="add">إضافة منتج</button>
+</div>
+<div class="card" id="il"></div>
+</section>
+<section id="sales" class="hide">
+<div class="card"><div class="mut">مبيعات اليوم</div><div class="tot"><span id="dc"></span><span id="dt">0</span></div><div class="mut">ربح اليوم</div><div class="tot"><span></span><span id="dp">0</span></div></div>
+<div class="card" id="sl"></div>
+</section>
+</main>
+<div id="sc" class="hide">
+<div class="vw"><video id="vid" playsinline muted class="hide"></video><div id="h5" class="hide"></div><div class="fr"></div></div>
+<div id="sb"><div id="sm"></div><button id="sx" style="background:#fff;color:#000">إغلاق</button><button id="sn" class="hide" style="background:#2dd4bf;color:#000">إضافة كمنتج جديد</button></div>
+</div>
+<div id="lg"><form id="lf"><h2>🛒 أسواق عزيز</h2>
+<input id="em" type="tel" inputmode="numeric" dir="ltr" placeholder="رقم الهاتف" autocomplete="username">
+<input id="pw" type="password" inputmode="numeric" dir="ltr" placeholder="الرمز السري (أرقام)" autocomplete="current-password">
+<div class="e" id="le"></div><button class="b" type="submit">دخول</button></form></div>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>
